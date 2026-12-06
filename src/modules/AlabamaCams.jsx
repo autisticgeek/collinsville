@@ -27,11 +27,11 @@ export default function AlabamaCams() {
       src: "https://video.hazcams.com/gadsden-al-us-001/main_stream.m3u8",
     },
     {
-      id: "section",
-      name: "Section Hazcam",
-      place: "Section",
+      id: "fort_payne",
+      name: "Fort Payne Hazcam",
+      place: "Fort Payne",
       state: "AL",
-      src: "https://video.hazcams.com/section-al-us-001/main_stream.m3u8",
+      src: "https://video.hazcams.com/fort-payne-al-us-001/main_stream.m3u8",
     },
   ];
   return (
