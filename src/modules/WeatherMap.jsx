@@ -483,6 +483,10 @@ export default function WeatherMap({
   }, [hasNearbySevereAlerts, pollAllSites]);
 
   const handleOpenAlertsDialog = () => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
     const firstActiveState =
       ALERT_STATES.find((s) => alertsByState[s.code].length > 0)?.code || "AL";
     setSelectedStateTab(firstActiveState);
