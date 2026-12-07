@@ -7,8 +7,7 @@ export default function App() {
   return (
     <Container maxWidth="xl" sx={{ py: 3 }}>
       <Stack spacing={5}>
-        <AlabamaCams />
-        <WeatherMap />
+        <WeatherMap /><AlabamaCams />
       </Stack>
     </Container>
   );
