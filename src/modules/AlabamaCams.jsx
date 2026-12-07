@@ -58,8 +58,6 @@ export default function AlabamaCams() {
 
   return (
     <Grid container spacing={2}>
-   
-
       <Grid size={{ xs: 12 }}>
         <Stack spacing={2}>
           <Box

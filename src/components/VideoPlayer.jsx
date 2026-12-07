@@ -107,7 +107,7 @@ const VideoPlayer = React.memo(function VideoPlayer({
             marginTop: "8px",
           }}
         >
-          <Typography variant="h6">
+          <Typography variant="h6" component="p">
             {name?.trim()}
           </Typography>
 
