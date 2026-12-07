@@ -5,7 +5,7 @@ import WeatherMap from "./modules/WeatherMap";
 
 export default function App() {
   return (
-    <Container maxWidth="xl" sx={{ py: 3 }}>
+    <Container maxWidth="xl" sx={{ py: 3 }} component="main">
       <Stack spacing={5}>
         <WeatherMap /><AlabamaCams />
       </Stack>
