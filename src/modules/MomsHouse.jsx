@@ -77,6 +77,7 @@ export default function MomsHouse({ lat, lon }) {
 
   const [hours, setHours] = useState([]);
   const [tempsF, setTempsF] = useState([]);
+  const [humidities, setHumidities] = useState([]);
 
   // -----------------------------
   // Live/current weather fetch
@@ -135,9 +136,11 @@ export default function MomsHouse({ lat, lon }) {
         );
 
         const temps = periods.map((p) => p.temperature); // F directly
+        const rh = periods.map((p) => p.relativeHumidity?.value ?? null);
 
         setHours(hourLabels);
         setTempsF(temps);
+        setHumidities(rh);
       } catch (err) {
         console.error("Hourly forecast fetch error:", err);
       }
@@ -221,17 +224,37 @@ export default function MomsHouse({ lat, lon }) {
             ]}
             yAxis={[
               {
+                id: "temp",
                 min: yMin,
                 max: yMax,
-                width: 40,
+                width: 44,
                 valueFormatter: (f) => `${f.toFixed(0)}°F`,
+              },
+              {
+                id: "humidity",
+                position: "right",
+                min: 0,
+                max: 100,
+                width: 44,
+                valueFormatter: (rh) => `${rh.toFixed(0)}%`,
               },
             ]}
             series={[
               {
+                id: "temp-series",
+                label: "Temperature",
+                yAxisId: "temp",
                 data: tempsF,
                 showMark: false,
                 color: "#1976d2",
+              },
+              {
+                id: "humidity-series",
+                label: "Humidity",
+                yAxisId: "humidity",
+                data: humidities,
+                showMark: false,
+                color: "#0097a7",
               },
             ]}
           />
