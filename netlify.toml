@@ -31,7 +31,7 @@
   default-src 'self';
   script-src 'self' https://static.cloudflareinsights.com;
   style-src 'self' 'unsafe-inline';
-  img-src 'self' data:;
+  img-src 'self' data: blob: https://tile.openstreetmap.org https://mesonet.agron.iastate.edu;
   font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com;
   connect-src 'self' https://api.open-meteo.com https://api.weather.gov https://*.pinyon.dev https://long-wood-0764.email-884.workers.dev;
   media-src 'self' blob: https://*.pinyon.dev;
